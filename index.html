@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Khojo - Apni need, budget aur occasion ke hisaab se products khojiye.">
+<title>Khojo — Smart Shopping Finder</title>
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f7f8fb;color:#171717}
+header{height:72px;background:#fff;border-bottom:1px solid #eee;display:flex;align-items:center;justify-content:space-between;padding:0 24px;position:sticky;top:0;z-index:5}
+.logo{font-size:30px;font-weight:800}.logo span{color:#ff4d16}.menu{font-size:28px}
+.hero{padding:62px 20px 56px;text-align:center;background:linear-gradient(135deg,#fff0eb,#f8efff)}
+.hero h1{font-size:clamp(38px,8vw,58px);margin:0 0 18px}.hero p{font-size:20px;line-height:1.5;color:#666;max-width:700px;margin:0 auto 30px}
+.searchbox{max-width:720px;margin:auto;display:flex;background:#fff;border:1px solid #ddd;border-radius:22px;padding:7px;box-shadow:0 8px 30px #00000012}
+.searchbox input{flex:1;border:0;outline:0;padding:17px 18px;font-size:17px;border-radius:17px}.searchbox button{border:0;background:#ff4d16;color:#fff;font-weight:700;font-size:16px;padding:0 28px;border-radius:17px;cursor:pointer}
+.container{max-width:1100px;margin:auto;padding:42px 20px}.section-title{font-size:32px;margin:0 0 22px}
+.categories{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.cat{background:#fff;border:1px solid #eee;border-radius:20px;padding:26px 16px;text-align:center;cursor:pointer;box-shadow:0 5px 18px #00000008;transition:.2s}.cat:hover{transform:translateY(-3px)}.cat .icon{font-size:42px}.cat h3{margin:10px 0 6px;font-size:21px}.cat p{margin:0;color:#777}
+.results{margin-top:48px}.result-note{color:#666;margin:-10px 0 24px}.products{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.product{background:#fff;border-radius:18px;overflow:hidden;border:1px solid #eee}.pic{height:210px;background:#f1f1f1;display:flex;align-items:center;justify-content:center;font-size:72px}.info{padding:16px}.badge{display:inline-block;background:#fff0eb;color:#ff4d16;border-radius:30px;padding:5px 9px;font-size:12px;font-weight:700}.product h3{font-size:17px;margin:10px 0 7px}.price{font-size:20px;font-weight:800}.meta{font-size:13px;color:#777;margin:7px 0 13px}.buy{width:100%;padding:12px;border:0;border-radius:12px;background:#171717;color:#fff;font-weight:700;cursor:pointer}.platform{font-size:11px;color:#777;margin-top:8px;text-align:center}
+footer{margin-top:50px;background:#171717;color:#fff;padding:30px 20px;text-align:center}.footer-links{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;color:#ccc;font-size:14px;margin-bottom:12px}
+@media(max-width:800px){.products{grid-template-columns:repeat(2,1fr)}.categories{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){header{padding:0 18px}.logo{font-size:26px}.hero{padding:45px 16px}.hero p{font-size:17px}.searchbox{border-radius:18px}.searchbox input{min-width:0;font-size:15px}.searchbox button{padding:0 18px}.container{padding:34px 16px}.products{gap:12px}.pic{height:160px;font-size:56px}.categories{gap:12px}.cat{padding:20px 10px}.cat .icon{font-size:34px}.cat h3{font-size:17px}.cat p{font-size:13px}}
+</style>
+</head>
+<body>
+<header><div class="logo">Khojo<span>✔</span></div><div class="menu">☰</div></header>
+
+<section class="hero">
+<h1>Aapko kya chahiye?</h1>
+<p>Apni need, budget ya occasion likhiye. Hum different shopping platforms se suitable products dhoondhne mein help karenge.</p>
+<div class="searchbox">
+<input id="searchInput" type="text" placeholder="Apni need yahan likhein…" aria-label="Search products">
+<button onclick="searchProducts()">Search</button>
+</div>
+</section>
+
+<main class="container">
+<h2 class="section-title">Shop by Need</h2>
+<div class="categories">
+<div class="cat" onclick="filterCategory('Fashion')"><div class="icon">👗</div><h3>Fashion</h3><p>Dress, Shoes, Bags</p></div>
+<div class="cat" onclick="filterCategory('Electronics')"><div class="icon">📱</div><h3>Electronics</h3><p>Phones, Gadgets</p></div>
+<div class="cat" onclick="filterCategory('Home')"><div class="icon">🏠</div><h3>Home</h3><p>Kitchen, Decor</p></div>
+<div class="cat" onclick="filterCategory('Beauty')"><div class="icon">💄</div><h3>Beauty</h3><p>Skincare, Makeup</p></div>
+<div class="cat" onclick="filterCategory('Kids')"><div class="icon">👶</div><h3>Kids</h3><p>Toys, Baby items</p></div>
+<div class="cat" onclick="filterCategory('Gifts')"><div class="icon">🎁</div><h3>Gifts</h3><p>Ideas by budget</p></div>
+</div>
+
+<section class="results">
+<h2 class="section-title">Recommended Products</h2>
+<p id="resultNote" class="result-note">Demo products — baad mein yahan tumhare approved Amazon/Meesho affiliate links lagayenge.</p>
+<div id="products" class="products"></div>
+</section>
+</main>
+
+<footer>
+<div class="footer-links"><span>About</span><span>Contact</span><span>Privacy</span><span>Affiliate Disclosure</span></div>
+<div>© 2026 Khojo — Smart Shopping Finder</div>
+</footer>
+
+<script>
+const products=[
+ {name:"Party Wear Dress",cat:"Fashion",price:899,icon:"👗",tags:"dress party wedding women"},
+ {name:"Casual Sneakers",cat:"Fashion",price:1199,icon:"👟",tags:"shoes sneakers men women"},
+ {name:"Smart Watch",cat:"Electronics",price:1499,icon:"⌚",tags:"watch gadget fitness"},
+ {name:"Wireless Earbuds",cat:"Electronics",price:799,icon:"🎧",tags:"earbuds headphones music"},
+ {name:"Kitchen Organizer",cat:"Home",price:499,icon:"🍳",tags:"kitchen storage home"},
+ {name:"LED Table Lamp",cat:"Home",price:699,icon:"💡",tags:"lamp decor study"},
+ {name:"Makeup Kit",cat:"Beauty",price:599,icon:"💄",tags:"makeup beauty gift"},
+ {name:"Kids Toy Set",cat:"Kids",price:749,icon:"🧸",tags:"kids toy children gift"},
+ {name:"Birthday Gift Set",cat:"Gifts",price:999,icon:"🎁",tags:"gift birthday"},
+ {name:"Travel Backpack",cat:"Fashion",price:1099,icon:"🎒",tags:"bag travel backpack"},
+ {name:"Phone Stand",cat:"Electronics",price:299,icon:"📱",tags:"phone stand desk gadget"},
+ {name:"Home Decor Set",cat:"Home",price:899,icon:"🪴",tags:"decor home plant"}
+];
+
+let current=products;
+function render(list){
+ const box=document.getElementById("products");
+ box.innerHTML=list.map((p,i)=>`
+ <article class="product">
+   <div class="pic">${p.icon}</div>
+   <div class="info">
+    <span class="badge">Best Match</span>
+    <h3>${p.name}</h3>
+    <div class="price">₹${p.price.toLocaleString("en-IN")}</div>
+    <div class="meta">⭐ 4.${(i%5)+3} · Demo listing</div>
+    <button class="buy" onclick="buy('${p.name.replace(/'/g,"\\'")}')">Buy Now</button>
+    <div class="platform">Affiliate link yahan add hoga</div>
+   </div>
+ </article>`).join("");
+}
+function searchProducts(){
+ const q=document.getElementById("searchInput").value.trim().toLowerCase();
+ if(!q){current=products;document.getElementById("resultNote").textContent="Need ya budget likhkar search kijiye.";render(current);return}
+ const terms=q.split(/\s+/);
+ const budget=(q.match(/(?:₹|rs\.?\s*)?(\d{3,6})/)||[])[1];
+ current=products.filter(p=>{
+   const text=(p.name+" "+p.cat+" "+p.tags).toLowerCase();
+   const match=terms.some(t=>t.length>2 && text.includes(t));
+   const budgetOk=budget ? p.price<=Number(budget) : true;
+   return match && budgetOk;
+ });
+ document.getElementById("resultNote").textContent=current.length?`${current.length} matching product(s) found.`:"Abhi exact match nahi mila. Category se browse karein.";
+ render(current);
+}
+function filterCategory(cat){
+ current=products.filter(p=>p.cat===cat);
+ document.getElementById("searchInput").value="";
+ document.getElementById("resultNote").textContent=`${cat} ke recommended products`;
+ render(current);
+ window.scrollTo({top:document.querySelector(".results").offsetTop-60,behavior:"smooth"});
+}
+function buy(name){
+ alert("Ye demo button hai. Jab tum Amazon/Meesho ka approved affiliate link doge, isi button mein real link laga denge: "+name);
+}
+document.getElementById("searchInput").addEventListener("keydown",e=>{if(e.key==="Enter")searchProducts()});
+render(products);
+</script>
+</body>
+</html>
